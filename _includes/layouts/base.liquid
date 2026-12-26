@@ -6,27 +6,10 @@
 		<title>{{ title | default: metadata.title }}</title>
 		<meta name="description" content="{{ description | default: metadata.description }}">
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
+		<meta name="generator" content="{{ eleventy.generator }}">
 
-		{% # Uncomment this if you’d like folks to know that you used Eleventy to build your site!  %}
-		{% # <meta name="generator" content="{{ eleventy.generator }}"> %}
 
-		{% #
-		# Plain-text bundles are provided via the `eleventy-plugin-bundle` plugin:
-		# 1. CSS:
-		# 	* Add to a per-page bundle using `{% css %\}{% endcss %\}`
-		#	* Retrieve bundle content using `{% getBundle "css" %\}` or `{% getBundleFileUrl "css" %\}`
-		# 2. Or for JavaScript:
-		# 	* Add to a per-page bundle using `{% js %\}{% endjs %\}`
-		#	* Retrieve via `{% getBundle "js" %\}` or `{% getBundleFileUrl "js" %\}`
-		# 3. Learn more: https://github.com/11ty/eleventy-plugin-bundle
-		%}
-
-		{% # Add an arbitrary string to the bundle %}
-		<style>/* This is an arbitrary CSS string added to the bundle */</style>
-		{% # Add the contents of a file to the bundle %}
 		<style>{% include "./css/index.css" %}</style>
-		{% # Or you can add from node_modules %}
-		{% # <style>{% include "./node_modules/prismjs/themes/prism-okaidia.css" %\}</style> %}
 
 		{% # Render the CSS bundle using inlined CSS (for the fastest site performance in production) %}
 		<style>{% getBundle "css" %}</style>
@@ -42,7 +25,6 @@
 		<header>
 			<a href="/" class="home-link">{{ metadata.title }}</a>
 
-			{% # Read more about `eleventy-navigation` at https://www.11ty.dev/docs/plugins/navigation/ %}
 			<nav>
 				<h2 class="visually-hidden">Top level navigation menu</h2>
 				<ul class="nav">
